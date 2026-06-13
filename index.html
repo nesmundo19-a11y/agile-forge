@@ -20,7 +20,7 @@
             --danger-text: #dc2626;
             --border: #e2e8f0;
             
-            /* Colores del Semáforo (Mantenemos los nombres de clases para el CSS) */
+            /* Colores del Semáforo */
             --prio-baja: #e6f4ea;
             --prio-baja-txt: #137333;
             --prio-media: #fef7e0;
@@ -29,7 +29,12 @@
             --prio-alta-txt: #c5221f;
         }
 
-        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+        * { 
+            box-sizing: border-box; 
+            margin: 0; 
+            padding: 0; 
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; 
+        }
         
         body { 
             background: var(--bg-global); 
@@ -38,7 +43,7 @@
             justify-content: center; 
             align-items: center; 
             min-height: 100vh; 
-            width: 100vw;
+            width: 100%; /* Corregido: Evita el desbordamiento horizontal */
             padding: 20px; 
             overflow-x: hidden;
         }
@@ -57,7 +62,13 @@
             position: relative;
         }
         
-        .header-zone { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); padding-bottom: 15px; }
+        .header-zone { 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            border-bottom: 1px solid var(--border); 
+            padding-bottom: 15px; 
+        }
         h2 { font-size: 28px; font-weight: 800; color: #0f172a; letter-spacing: -0.8px; }
         .brand-subtitle { font-size: 14px; color: var(--text-muted); font-weight: 500; }
 
@@ -105,7 +116,7 @@
 
         /* Semáforo de Prioridades */
         .priority-semaphore { display: flex; gap: 8px; width: 100%; }
-        .prio-btn { flex: 1; padding: 12px; border: 2px solid #e2e8f0; border-radius: 12px; font-size: 11px; font-weight: 700; text-transform: uppercase; cursor: pointer; transition: all 0.2s ease; background: #f8fafc; color: var(--text-muted); white-space: nowrap; }
+        .prio-btn { flex: 1; padding: 12px; border: 2px solid #e2e8f0; border-radius: 12px; font-size: 11px; font-weight: 700; text-transform: uppercase; cursor: pointer; transition: all 0.2s ease; background: #f8fafc; color: var(--text-muted); white-space: nowrap; text-align: center; }
         .prio-btn[data-prio="baja"].active { background: var(--prio-baja); color: var(--prio-baja-txt); border-color: #a3cfbb; }
         .prio-btn[data-prio="media"].active { background: var(--prio-media); color: var(--prio-media-txt); border-color: #fce8b2; }
         .prio-btn[data-prio="alta"].active { background: var(--prio-alta); color: var(--prio-alta-txt); border-color: #f8b4b4; }
@@ -119,7 +130,8 @@
         .search-box { padding: 12px 16px; border: 1px solid #cbd5e1; border-radius: 14px; font-size: 14px; width: 100%; margin-bottom: 16px; outline: none; }
         .search-box:focus { border-color: #4f46e5; }
         
-        .filters { display: flex; gap: 6px; margin-bottom: 16px; border-bottom: 1px solid var(--border); padding-bottom: 12px; }
+        .filters { display: flex; gap: 6px; margin-bottom: 16px; border-bottom: 1px solid var(--border); padding-bottom: 12px; overflow-x: auto; white-space: nowrap; }
+        .filters::-webkit-scrollbar { display: none; } /* Ocultar barra de filtros en móvil */
         .filter-btn { background: none; border: none; padding: 6px 14px; font-size: 13px; font-weight: 600; color: var(--text-muted); cursor: pointer; border-radius: 99px; }
         .filter-btn.active { color: #4f46e5; background: rgba(79, 70, 229, 0.1); }
 
@@ -129,29 +141,28 @@
 
         ul { list-style: none; display: flex; flex-direction: column; gap: 12px; }
         
-        /* DISEÑO DE TARJETA */
-        li { background: #fff; padding: 18px 20px; border-radius: 16px; border: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; transition: all 0.2s ease; animation: slideUp 0.3s ease-out; }
+        /* DISEÑO DE TARJETA RESPETANDO RESPONSIVIDAD */
+        li { background: #fff; padding: 18px 20px; border-radius: 16px; border: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; transition: all 0.2s ease; animation: slideUp 0.3s ease-out; gap: 10px; }
         li:hover { border-color: #cbd5e1; transform: translateY(-2px); box-shadow: 0 6px 16px rgba(0,0,0,0.03); }
         
-        .task-left { display: flex; align-items: flex-start; gap: 16px; flex: 1; min-width: 0; }
+        .task-left { display: flex; align-items: flex-start; gap: 14px; flex: 1; min-width: 0; }
         input[type="checkbox"] { width: 22px; height: 22px; border: 2px solid #cbd5e1; border-radius: 7px; cursor: pointer; accent-color: #10b981; flex-shrink: 0; margin-top: 2px; }
         
         .task-details { display: flex; flex-direction: column; gap: 8px; width: 100%; min-width: 0; }
-        .task-text { font-size: 15px; font-weight: 600; color: #1e293b; word-break: break-all; line-height: 1.4; }
+        .task-text { font-size: 15px; font-weight: 600; color: #1e293b; word-break: break-word; line-height: 1.4; }
         
-        .task-meta-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; font-size: 12px; font-weight: 600; }
+        .task-meta-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 12px; font-weight: 600; }
         
         .date-pill { display: flex; align-items: center; gap: 6px; background: #f1f5f9; color: #475569; padding: 4px 10px; border-radius: 8px; border: 1px solid #e2e8f0; }
         .date-pill i { color: #64748b; font-size: 13px; }
         
         .badge-priority { font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 8px; text-transform: capitalize; display: inline-flex; align-items: center; gap: 5px; }
         
-        /* Selectores de estilo vinculados a las clases */
         .badge-priority.prio-alta { background: var(--prio-alta); color: var(--prio-alta-txt); }
         .badge-priority.prio-media { background: var(--prio-media); color: var(--prio-media-txt); }
         .badge-priority.prio-baja { background: var(--prio-baja); color: var(--prio-baja-txt); }
         
-        .task-countdown { padding: 4px 10px; border-radius: 8px; font-weight: 700; }
+        .task-countdown { padding: 4px 10px; border-radius: 8px; font-weight: 700; white-space: nowrap; }
         .time-urgent { color: #ef4444; background: #fef2f2; border: 1px solid #fca5a5; }
         .time-normal { color: #d97706; background: #fff7ed; border: 1px solid #fbd38d; }
         .time-safe { color: #2563eb; background: #eff6ff; border: 1px solid #bfdbfe; }
@@ -162,13 +173,13 @@
         .completed-task .date-pill { background: #f1f5f9; color: #94a3b8; }
         .completed-task .task-countdown { display: none; }
 
-        .delete-btn { background: transparent; color: var(--text-muted); border: none; width: 32px; height: 32px; border-radius: 8px; font-size: 14px; cursor: pointer; transition: all 0.2s; display: flex; align-items: center; justify-content: center; }
+        .delete-btn { background: transparent; color: var(--text-muted); border: none; width: 32px; height: 32px; border-radius: 8px; font-size: 14px; cursor: pointer; transition: all 0.2s; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
         .delete-btn:hover { background: var(--danger-bg); color: var(--danger-text); }
         .delete-btn.confirm-state { background: var(--danger-text); color: white; width: auto; padding: 0 10px; font-size: 11px; font-weight: 700; }
 
-        /* GUÍA INTUITIVA FLOTANTE (ONBOARDING) */
-        .onboarding-overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(15, 23, 42, 0.4); border-radius: 24px; z-index: 10; display: none; justify-content: center; align-items: center; backdrop-filter: blur(4px); animation: fadeIn 0.3s ease; }
-        .onboarding-card { background: white; padding: 30px; border-radius: 20px; max-width: 420px; text-align: center; box-shadow: 0 20px 25px -5px rgba(0,0,0,0.1); border: 1px solid var(--border); display: flex; flex-direction: column; gap: 15px; animation: scaleUp 0.3s cubic-bezier(0.34, 1.56, 0.64, 1); }
+        /* ONBOARDING DIALOG */
+        .onboarding-overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(15, 23, 42, 0.4); border-radius: 24px; z-index: 10; display: none; justify-content: center; align-items: center; backdrop-filter: blur(4px); padding: 15px; }
+        .onboarding-card { background: white; padding: 30px; border-radius: 20px; max-width: 420px; text-align: center; box-shadow: 0 20px 25px -5px rgba(0,0,0,0.1); border: 1px solid var(--border); display: flex; flex-direction: column; gap: 15px; animation: scaleUp 0.3s cubic-bezier(0.34, 1.56, 0.64, 1); width: 100%; }
         .onboarding-icon { width: 60px; height: 60px; background: #e0e7ff; color: #4f46e5; display: flex; align-items: center; justify-content: center; font-size: 24px; border-radius: 50%; margin: 0 auto; }
         .onboarding-card h4 { font-size: 20px; font-weight: 800; color: #0f172a; }
         .onboarding-card p { font-size: 14px; color: var(--text-muted); line-height: 1.5; }
@@ -176,20 +187,30 @@
         .onboarding-step { font-size: 13px; font-weight: 600; color: #334155; display: flex; gap: 8px; align-items: center; }
         .onboarding-step i { color: #10b981; }
         .onboarding-btn { background: var(--primary); color: white; padding: 12px; border: none; border-radius: 12px; font-weight: 700; cursor: pointer; transition: background 0.2s; }
-        .onboarding-btn:hover { opacity: 0.95; }
 
-        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
         @keyframes scaleUp { from { transform: scale(0.9); opacity: 0; } to { transform: scale(1); opacity: 1; } }
         @keyframes slideUp { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
         .shake { animation: shake 0.4s ease; border-color: var(--danger-text) !important; }
         @keyframes shake { 0%, 100% { transform: translateX(0); } 20%, 60% { transform: translateX(-4px); } 40%, 80% { transform: translateX(4px); } }
 
+        /* MEDIA QUERIES EXTENDIDOS PARA RESPONSIVIDAD PERFECTA */
         @media (max-width: 960px) {
             body { padding: 10px; }
-            .app-container { padding: 20px; gap: 15px; }
+            .app-container { padding: 20px; gap: 20px; border-radius: 16px; }
             .workspace-layout { grid-template-columns: 1fr; gap: 20px; }
             .control-panel { position: static; }
-            .tasks-panel { height: auto; max-height: 550px; }
+            .tasks-panel { height: auto; max-height: 600px; padding: 15px; }
+            h2 { font-size: 24px; }
+        }
+
+        @media (max-width: 480px) {
+            .app-container { padding: 15px; gap: 15px; }
+            .form-group { padding: 15px; }
+            .priority-semaphore { gap: 4px; }
+            .prio-btn { font-size: 9px; padding: 10px 4px; }
+            li { padding: 14px 12px; }
+            .task-meta-row { gap: 4px; }
+            .badge-priority, .date-pill, .task-countdown { font-size: 10px; padding: 3px 6px; }
         }
     </style>
 </head>
@@ -256,9 +277,9 @@
                         <input type="date" id="taskDate">
                         
                         <div class="priority-semaphore">
-                            <button type="button" class="prio-btn" data-prio="baja" onclick="selectPriority('baja')">Poco Importante</button>
-                            <button type="button" class="prio-btn active" data-prio="media" onclick="selectPriority('media')">Importante</button>
-                            <button type="button" class="prio-btn" data-prio="alta" onclick="selectPriority('alta')">Muy Importante</button>
+                            <button type="button" class="prio-btn" data-prio="baja" onclick="selectPriority('baja')">Poco</button>
+                            <button type="button" class="prio-btn active" data-prio="media" onclick="selectPriority('media')">Medio</button>
+                            <button type="button" class="prio-btn" data-prio="alta" onclick="selectPriority('alta')">Urgente</button>
                         </div>
 
                         <button id="addBtn">Añadir Tarea</button>
@@ -299,7 +320,6 @@
         const countPending = document.getElementById('countPending');
         const countCompleted = document.getElementById('countCompleted');
 
-        // Seteo de fecha mínima ajustada a la zona horaria
         const localDate = new Date();
         const offset = localDate.getTimezoneOffset();
         const adjustedDate = new Date(localDate.getTime() - (offset * 60 * 1000));
@@ -313,7 +333,6 @@
             });
         }
 
-        // Sistema de Onboarding y Carga de Datos
         window.addEventListener('DOMContentLoaded', () => {
             try {
                 const saved = localStorage.getItem('agile_forge_premium_tasks');
@@ -395,7 +414,7 @@
             if (!btn.classList.contains('confirm-state')) {
                 btn.classList.add('confirm-state');
                 btn.innerText = '¿Borrar?';
-                setTimeout(() => { btn.classList.remove('confirm-state'); btn.innerHTML = '✕'; }, 3000);
+                setTimeout(() => { if(btn) { btn.classList.remove('confirm-state'); btn.innerHTML = '✕'; } }, 3000);
             } else {
                 const li = btn.parentElement;
                 li.style.opacity = '0';
@@ -405,8 +424,8 @@
         }
 
         function getCountdownTemplate(dateStr, isCompleted) {
-            if (!dateStr) return `<div class="date-pill"><i class="fa-regular fa-calendar-xmark"></i> Sin fecha límite</div>`;
-            if (isCompleted) return `<div class="date-pill"><i class="fa-regular fa-calendar-check"></i> Límite: ${dateStr}</div>`;
+            if (!dateStr) return `<div class="date-pill"><i class="fa-regular fa-calendar-xmark"></i> Sin fecha</div>`;
+            if (isCompleted) return `<div class="date-pill"><i class="fa-regular fa-calendar-check"></i> Listo: ${dateStr}</div>`;
 
             const diffTime = new Date(dateStr + "T23:59:59") - new Date();
             const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
@@ -414,9 +433,9 @@
             const datePillHtml = `<div class="date-pill"><i class="fa-regular fa-calendar-days"></i> ${dateStr}</div>`;
 
             if (diffDays < 0) return `${datePillHtml}<span class="task-countdown time-urgent"><i class="fa-solid fa-triangle-exclamation"></i> Atrasada</span>`;
-            if (diffDays === 0) return `${datePillHtml}<span class="task-countdown time-urgent"><i class="fa-solid fa-circle-exclamation"></i> ¡Hoy es la entrega!</span>`;
+            if (diffDays === 0) return `${datePillHtml}<span class="task-countdown time-urgent"><i class="fa-solid fa-circle-exclamation"></i> ¡Hoy!</span>`;
             if (diffDays === 1) return `${datePillHtml}<span class="task-countdown time-normal"><i class="fa-solid fa-hourglass-half"></i> Mañana</span>`;
-            return `${datePillHtml}<span class="task-countdown time-safe"><i class="fa-solid fa-circle-info"></i> Faltan ${diffDays} días</span>`;
+            return `${datePillHtml}<span class="task-countdown time-safe"><i class="fa-solid fa-circle-info"></i> ${diffDays} d</span>`;
         }
 
         function render() {
@@ -434,7 +453,6 @@
                 const li = document.createElement('li');
                 if (task.completed) li.classList.add('completed-task');
 
-                // MODIFICADO: Mapeo de nombres estéticos y amigables para el usuario en la tarjeta
                 let textPrio = '';
                 let iconPrio = '';
                 if (task.priority === 'alta') {
